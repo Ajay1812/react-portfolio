@@ -6,22 +6,22 @@
   --font-sans: var(--font-schibsted), -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
-/* Cool grey ramp with one cobalt accent: the colour of data moving through the lineage map. */
+/* White page, near-black type, one cobalt accent: the colour data turns once it is in order. */
 :root {
-  --background: #eef0f4;
-  --foreground: #1a1f2b;
+  --background: #ffffff;
+  --foreground: #0f1420;
   --card: #ffffff;
   --card-foreground: #1a1f2b;
   --popover: #ffffff;
   --popover-foreground: #1a1f2b;
   --primary: #2d4bff;
   --primary-foreground: #ffffff;
-  --secondary: #e2e5eb;
+  --secondary: #f2f3f6;
   --secondary-foreground: #525a6b;
-  --muted: #e2e5eb;
+  --muted: #f2f3f6;
   --muted-foreground: #525a6b;
   --faint: #687082;
-  --accent: #e2e5eb;
+  --accent: #f2f3f6;
   --accent-foreground: #1a1f2b;
   --destructive: #c0392b;
   --border: rgb(26 31 43 / 0.1);
@@ -31,7 +31,7 @@
 }
 
 .dark {
-  --background: #12151c;
+  --background: #0e1014;
   --foreground: #e8eaf0;
   --card: #1a1e27;
   --card-foreground: #e8eaf0;
@@ -39,12 +39,12 @@
   --popover-foreground: #e8eaf0;
   --primary: #8193ff;
   --primary-foreground: #0d1020;
-  --secondary: #242a36;
+  --secondary: #191c23;
   --secondary-foreground: #a2a9b8;
-  --muted: #242a36;
+  --muted: #191c23;
   --muted-foreground: #a2a9b8;
   --faint: #868d9c;
-  --accent: #242a36;
+  --accent: #191c23;
   --accent-foreground: #e8eaf0;
   --destructive: #f0a39a;
   --border: rgb(232 234 240 / 0.09);
@@ -102,6 +102,6 @@ section { scroll-margin-top: 80px; }
   .js-motion .stagger-in { opacity: 1; }
 }
 
-/* Arriving from the lineage map: mark the project that was clicked. */
-[id^="project-"]:target h3 { color: var(--primary); }
-[id^="project-"] { scroll-margin-top: 96px; }
+/* Project rows are native <details>; hide the browser's own marker. */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }

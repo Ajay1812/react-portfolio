@@ -17,7 +17,8 @@
     "metric2": {
       "value": "100 GB/day",
       "label": "migrated to Databricks"
-    }
+    },
+    "line": "Moved legacy pipelines from Informatica to Databricks, and owned the checks on 50+ tables."
   },
   {
     "role": "Data Engineer",
@@ -37,6 +38,7 @@
     "metric2": {
       "value": "-40%",
       "label": "data retrieval time"
-    }
+    },
+    "line": "Moved key databases from GCP to AWS, and automated Eurostat and Comtrade data collection."
   }
 ]

@@ -9,9 +9,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 const navItems = [
   { label: "Work", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
   { label: "Blog", href: "https://the-data-diary.vercel.app/", external: true },
-  { label: "Contact", href: "#contact" },
 ];
 
 /** Tracks which in-page section sits under the nav so its link can be marked current. */
@@ -24,7 +23,6 @@ function useActiveSection() {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => (e.isIntersecting ? inBand.add(e.target.id) : inBand.delete(e.target.id)));
-        // Skills is nested inside Experience, so the deepest (last in page order) wins.
         setActive(ids.filter((id) => inBand.has(id)).pop() ?? null);
       },
       { rootMargin: "-45% 0px -50% 0px" }
@@ -62,8 +60,8 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
-      <nav className="mx-auto flex h-16 w-[min(1200px,calc(100%-48px))] items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md">
+      <nav className="mx-auto flex h-16 w-[min(1120px,calc(100%-48px))] items-center justify-between gap-4">
         <a href="#home" className="text-[15px] font-semibold">
           Ajay Kumar
         </a>
@@ -74,7 +72,7 @@ export function Navbar() {
               <li key={item.label}>{link(item)}</li>
             ))}
           </ul>
-          <Button asChild size="sm">
+          <Button asChild size="sm" variant="outline">
             <a href="/Ajay Kumar - Data Engineer.pdf" target="_blank" rel="noreferrer">
               Resume
             </a>

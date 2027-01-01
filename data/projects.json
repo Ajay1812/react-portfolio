@@ -10,7 +10,7 @@
       "projects/pipeplatter-sql-chat.png",
       "projects/pipeplatter-airflow-dag.png"
     ],
-    "outcome": "25 dbt models \u00b7 7 domains \u00b7 12+ task daily DAG \u00b7 5 gold marts with dashboards, text-to-SQL and RAG search",
+    "outcome": "25 dbt models · 7 domains · 12+ task daily DAG · 5 gold marts with dashboards, text-to-SQL and RAG search",
     "skills": [
       "Databricks",
       "dbt",
@@ -21,7 +21,11 @@
     ],
     "source": "https://github.com/Ajay1812/pipeplatter",
     "title": "Pipeplatter",
-    "category": "lakehouse"
+    "category": "lakehouse",
+    "name": "Pipeplatter",
+    "summary": "Food delivery lakehouse on Databricks",
+    "detail": "Orders and reviews go in. Dashboards, a chat that writes SQL, and review search come out. 25 dbt models do the work in between, and Airflow tests them every day.",
+    "preview": "projects/pipeplatter-dashboard-crop.webp"
   },
   {
     "architecture": "cityflux",
@@ -30,7 +34,7 @@
     "images": [
       "projects/cityflux-architecture.png"
     ],
-    "outcome": "40% lower decision lag \u00b7 ~35% faster reporting \u00b7 50%+ faster contributor setup",
+    "outcome": "40% lower decision lag · ~35% faster reporting · 50%+ faster contributor setup",
     "skills": [
       "Kafka",
       "Apache Spark",
@@ -41,13 +45,16 @@
     ],
     "source": "https://github.com/Ajay1812/CityFlux-Event-Streaming-using-kafka",
     "title": "CityFlux Event Streaming",
-    "category": "streaming"
+    "category": "streaming",
+    "name": "CityFlux",
+    "summary": "Live vehicle, GPS and weather data",
+    "detail": "Kafka and Spark process events as they happen, which cut decision lag by 40% and made reporting about 35% faster."
   },
   {
     "architecture": "skylake",
     "demo": "",
-    "description": "A flight delay and cancellation lakehouse built on PySpark and Apache Iceberg, with incremental manifest-based ingestion into S3, automatic Glue catalog registration, and Athena queries \u2014 orchestrated end to end with Airflow.",
-    "outcome": "Incremental Iceberg ingestion on S3 \u00b7 automatic Glue registration \u00b7 Athena analytics, orchestrated by Airflow",
+    "description": "A flight delay and cancellation lakehouse built on PySpark and Apache Iceberg, with incremental manifest-based ingestion into S3, automatic Glue catalog registration, and Athena queries — orchestrated end to end with Airflow.",
+    "outcome": "Incremental Iceberg ingestion on S3 · automatic Glue registration · Athena analytics, orchestrated by Airflow",
     "skills": [
       "PySpark",
       "Apache Iceberg",
@@ -57,7 +64,10 @@
     ],
     "source": "https://github.com/Ajay1812/SkyLake",
     "title": "SkyLake",
-    "category": "lakehouse"
+    "category": "lakehouse",
+    "name": "SkyLake",
+    "summary": "Flight delay lakehouse on Iceberg",
+    "detail": "Loads only what is new since the last run, registers it automatically, and keeps it ready to query in Athena."
   },
   {
     "architecture": "shorts-post-agent",
@@ -68,7 +78,7 @@
     "demo": "https://www.youtube.com/watch?v=D2T0wCLYx-o",
     "demoType": "video",
     "description": "The engine behind the Data Pipeline Diaries channel. A topic comes off a SQLite queue and a LangGraph agent writes the script. TTS and Whisper add narration and subtitles, and HyperFrames renders the video. It also produces carousels, live carousels and cheatsheets, publishes everything to YouTube and Instagram, and keeps a backup on Telegram.",
-    "outcome": "Runs @DataPipelineDiaries end to end: topic queue \u2192 script \u2192 voice \u2192 subtitles \u2192 render \u2192 publish",
+    "outcome": "Runs @DataPipelineDiaries end to end: topic queue → script → voice → subtitles → render → publish",
     "skills": [
       "LangGraph",
       "LangChain",
@@ -83,7 +93,10 @@
     "source": "https://github.com/Ajay1812/shorts_post_agent",
     "story": false,
     "title": "Rundown: shorts_post_agent",
-    "category": "genai"
+    "category": "genai",
+    "name": "Rundown",
+    "summary": "An agent that runs my video channel",
+    "detail": "Give it a topic. It writes the script, records the voice, adds subtitles, renders the video and publishes it to YouTube and Instagram."
   },
   {
     "architecture": "redditflow",
@@ -103,7 +116,10 @@
     ],
     "source": "https://github.com/Ajay1812/Reddit_DataEngineering",
     "title": "RedditFlow Scalable ETL",
-    "category": "lakehouse"
+    "category": "lakehouse",
+    "name": "RedditFlow",
+    "summary": "Reddit posts, ready for analysis",
+    "detail": "A scheduled pipeline that moves Reddit posts through S3 and Glue, then into Athena and Redshift."
   },
   {
     "architecture": [
@@ -127,6 +143,9 @@
     ],
     "source": "https://github.com/Ajay1812/airflow-docker-projects",
     "title": "Airflow Docker Projects",
-    "category": "lakehouse"
+    "category": "lakehouse",
+    "name": "Airflow Docker",
+    "summary": "A local setup for building DAGs",
+    "detail": "Clone it, start it, and you have a working Airflow to test pipelines on."
   }
 ]
