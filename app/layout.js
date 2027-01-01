@@ -14,6 +14,7 @@ export const metadata = {
   description:
     "Data Engineer building Databricks / PySpark / Delta Lake pipelines with validation built in. 100 GB/day migrated, 50+ tables under DQ checks. Open to DE & Analytics Engineer roles.",
   metadataBase: new URL("https://ajaynf.netlify.app"),
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Ajay Kumar — Data Engineer",
     description:
@@ -47,6 +48,12 @@ export default function RootLayout({ children }) {
         <ThemeInitScript />
       </head>
       <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-background focus:px-4 focus:py-3"
+        >
+          Skip to content
+        </a>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

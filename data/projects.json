@@ -48,7 +48,12 @@
     "category": "streaming",
     "name": "CityFlux",
     "summary": "Live vehicle, GPS and weather data",
-    "detail": "Kafka and Spark process events as they happen, which cut decision lag by 40% and made reporting about 35% faster."
+    "detail": "Kafka and Spark process events as they happen, which cut decision lag by 40% and made reporting about 35% faster.",
+    "diagram": {
+      "slug": "cityflux",
+      "width": 1108,
+      "height": 322
+    }
   },
   {
     "architecture": "skylake",
@@ -67,7 +72,12 @@
     "category": "lakehouse",
     "name": "SkyLake",
     "summary": "Flight delay lakehouse on Iceberg",
-    "detail": "Loads only what is new since the last run, registers it automatically, and keeps it ready to query in Athena."
+    "detail": "Loads only what is new since the last run, registers it automatically, and keeps it ready to query in Athena.",
+    "diagram": {
+      "slug": "skylake",
+      "width": 1098,
+      "height": 412
+    }
   },
   {
     "architecture": "shorts-post-agent",
@@ -90,13 +100,18 @@
       "Telegram",
       "Python"
     ],
-    "source": "https://github.com/Ajay1812/shorts_post_agent",
+    "source": "",
     "story": false,
     "title": "Rundown: shorts_post_agent",
     "category": "genai",
     "name": "Rundown",
     "summary": "An agent that runs my video channel",
-    "detail": "Give it a topic. It writes the script, records the voice, adds subtitles, renders the video and publishes it to YouTube and Instagram."
+    "detail": "Give it a topic. It writes the script, records the voice, adds subtitles, renders the video and publishes it to YouTube and Instagram.",
+    "diagram": {
+      "slug": "shorts-post-agent",
+      "width": 1168,
+      "height": 416
+    }
   },
   {
     "architecture": "redditflow",
@@ -119,7 +134,12 @@
     "category": "lakehouse",
     "name": "RedditFlow",
     "summary": "Reddit posts, ready for analysis",
-    "detail": "A scheduled pipeline that moves Reddit posts through S3 and Glue, then into Athena and Redshift."
+    "detail": "A scheduled pipeline that moves Reddit posts through S3 and Glue, then into Athena and Redshift.",
+    "diagram": {
+      "slug": "redditflow",
+      "width": 1098,
+      "height": 302
+    }
   },
   {
     "architecture": [
@@ -146,6 +166,11 @@
     "category": "lakehouse",
     "name": "Airflow Docker",
     "summary": "A local setup for building DAGs",
-    "detail": "Clone it, start it, and you have a working Airflow to test pipelines on."
+    "detail": "Clone it, start it, and you have a working Airflow to test pipelines on.",
+    "diagram": {
+      "slug": "airflow-docker",
+      "width": 938,
+      "height": 462
+    }
   }
 ]

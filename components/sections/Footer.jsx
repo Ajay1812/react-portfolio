@@ -34,10 +34,9 @@ export function Footer() {
 
   return (
     <footer id="contact" className="border-t border-border">
-      <div className="mx-auto grid w-[min(1120px,calc(100%-48px))] gap-8 py-20 md:grid-cols-12 md:items-end md:py-24">
+      <div className="mx-auto grid w-[min(1120px,calc(100%-48px))] gap-8 py-20 md:grid-cols-12 md:items-center md:py-24">
         <div className="grid gap-3 md:col-span-7">
           <h2 className="text-[clamp(36px,6vw,72px)] leading-[1] tracking-[-0.04em]">Let&apos;s work together</h2>
-          <p className="text-[18px] text-muted-foreground">I&apos;m open to remote data engineering roles.</p>
         </div>
         <div className="grid gap-6 md:col-span-5 md:justify-items-end">
           <div className="flex flex-wrap items-center gap-2">
@@ -64,7 +63,7 @@ export function Footer() {
       </div>
       <div className="border-t border-border">
         <p className="mx-auto w-[min(1120px,calc(100%-48px))] py-6 text-[13px] text-faint">
-          &copy; {new Date().getFullYear()} Ajay Kumar
+          &copy; Ajay Kumar
         </p>
       </div>
     </footer>

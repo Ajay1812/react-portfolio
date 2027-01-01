@@ -15,7 +15,7 @@ export function About() {
       <div className="grid gap-6 text-[clamp(20px,2.4vw,26px)] leading-[1.5] tracking-[-0.01em] text-muted-foreground md:col-span-8">
         <h2 className="sr-only">About</h2>
         <p>
-          I work mostly with <span className="text-foreground">Databricks, PySpark, Delta Lake, dbt and Airflow</span>,
+          I work mostly with <span className="text-foreground">Python, SQL, Databricks, PySpark, Delta Lake, dbt and Airflow</span>,
           on Azure and AWS.
         </p>
         <p>
@@ -23,11 +23,11 @@ export function About() {
           <a href="https://the-data-diary.vercel.app/" {...ext} className={linkClass}>
             The Data Diary
           </a>
-          , make videos as{" "}
+          {" "}and make videos as{" "}
           <a href="https://www.youtube.com/@DataPipelineDiaries" {...ext} className={linkClass}>
             Data Pipeline Diaries
           </a>
-          , and have published a book on Amazon.
+          .
         </p>
       </div>
     </section>

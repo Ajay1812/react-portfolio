@@ -41,9 +41,13 @@ export function ArchModal({ title, views, source, theme, onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Forward Escape from inside the same-origin diagram page too.
+  // The dialog already has a title and theme, and the page's own toolbar covers its controls.
   const onFrameLoad = (e) => {
     try {
+      const style = document.createElement("style");
+      style.textContent = ".toolbar, .header { display: none !important; }";
+      e.currentTarget.contentDocument.head.append(style);
+      // Forward Escape from inside the same-origin page too.
       e.currentTarget.contentWindow.addEventListener("keydown", (ev) => ev.key === "Escape" && close());
     } catch {
       /* cross-origin: ignore */
