@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Bot, Database, Radio } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Reveal, Tilt } from "@/lib/motion";
 import { ArchModal } from "./ArchModal";
 import projects from "@/data/projects.json";
 
@@ -17,17 +15,114 @@ const tabs = [
   { id: "genai", label: "GenAI" },
 ];
 
-const categoryIcons = { lakehouse: Database, streaming: Radio, genai: Bot };
-
-function archSrc(arch, theme) {
-  if (!arch) return null;
-  const slug = Array.isArray(arch) ? arch[0].slug : arch;
-  return `/architecture/${slug}.html?theme=${theme}`;
-}
+const shotLabels = {
+  dashboard: "Dashboard",
+  "sql-chat": "Text-to-SQL chat",
+  "airflow-dag": "Airflow DAG",
+};
 
 function archViews(arch) {
   if (!arch) return [];
   return Array.isArray(arch) ? arch : [{ label: "Architecture", slug: arch }];
+}
+
+// Product screenshots only; architecture PNGs are covered by the diagram modal.
+function screenshots(project) {
+  return (project.images || [])
+    .map((src) => ({ src: `/assets/${src}`, key: src.split("/").pop().replace(/^[^-]+-|\.png$/g, "") }))
+    .filter((s) => shotLabels[s.key])
+    .map((s) => ({ ...s, label: shotLabels[s.key] }));
+}
+
+// Anchor ids the hero lineage map links to, e.g. "project-pipeplatter".
+const anchorId = (p) => `project-${p.title.toLowerCase().split(/[^a-z0-9]+/)[0]}`;
+
+const outcomeParts = (p) => (p.outcome ? p.outcome.split(" · ") : []);
+
+function ProjectLinks({ project, onArch }) {
+  const views = archViews(project.architecture);
+  const ext = { target: "_blank", rel: "noreferrer" };
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      {views.length > 0 && (
+        <Button variant="outline" size="sm" onClick={() => onArch(project)}>
+          View architecture
+        </Button>
+      )}
+      <a href={project.source} {...ext} className="inline-flex items-center gap-1 text-[14px] font-medium text-primary hover:underline underline-offset-4">
+        Code <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
+      </a>
+      {project.demo && (
+        <a href={project.demo} {...ext} className="inline-flex items-center gap-1 text-[14px] font-medium text-primary hover:underline underline-offset-4">
+          {project.demoType === "video" ? "Demo video" : "Live site"} <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
+        </a>
+      )}
+      {project.channel && (
+        <a href={project.channel.href} {...ext} className="inline-flex items-center gap-1 text-[14px] font-medium text-primary hover:underline underline-offset-4">
+          {project.channel.label} <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
+        </a>
+      )}
+    </div>
+  );
+}
+
+function Featured({ project, onArch }) {
+  const shots = screenshots(project);
+  const [shot, setShot] = useState(0);
+  return (
+    <article id={anchorId(project)} className="grid gap-8 rounded-2xl border border-border bg-card p-6 md:p-8 lg:grid-cols-12 lg:items-center">
+      <div className="grid content-start gap-4 lg:col-span-5">
+        <h3 className="text-[24px] leading-tight">{project.title}</h3>
+        <p className="text-[15px] leading-[1.65] text-muted-foreground">{project.description}</p>
+        <ul className="grid gap-1.5 text-[14px]">
+          {outcomeParts(project).map((o) => (
+            <li key={o} className="flex gap-2.5">
+              <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+              {o}
+            </li>
+          ))}
+        </ul>
+        <p className="text-[13px] text-faint">{project.skills.join(", ")}</p>
+        <div className="pt-2">
+          <ProjectLinks project={project} onArch={onArch} />
+        </div>
+      </div>
+
+      {shots.length > 0 && (
+        <div className="grid gap-3 lg:col-span-7">
+          <div className="overflow-hidden rounded-xl border border-border bg-background">
+            <img
+              key={shots[shot].src}
+              src={shots[shot].src}
+              alt={`${project.title}: ${shots[shot].label}`}
+              width={2940}
+              height={1912}
+              loading="lazy"
+              className="block h-auto w-full"
+            />
+          </div>
+          {shots.length > 1 && (
+            <div className="flex flex-wrap gap-1" role="group" aria-label="Screenshots">
+              {shots.map((s, i) => (
+                <button
+                  key={s.src}
+                  type="button"
+                  aria-pressed={i === shot}
+                  onClick={() => setShot(i)}
+                  className={cn(
+                    "h-8 cursor-pointer rounded-md px-3 text-[13px] font-medium transition-colors",
+                    i === shot ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </article>
+  );
 }
 
 export function Projects() {
@@ -43,18 +138,15 @@ export function Projects() {
     });
 
   const visible = tab === "all" ? projects : projects.filter((p) => p.category === tab);
+  const featured = visible.find((p) => screenshots(p).length > 0);
+  const rest = visible.filter((p) => p !== featured);
 
   return (
-    <section id="projects" className="mx-auto w-[min(1240px,calc(100%-2.5rem))] py-14 md:py-20">
-      <Reveal>
-        <h2 className="text-[0.85rem] font-extrabold tracking-[0.3em] text-primary">
-          SELECTED WORK
-        </h2>
-      </Reveal>
-
-      <Reveal delay={0.08} className="mt-7">
+    <section id="projects" className="mx-auto w-[min(1200px,calc(100%-48px))] py-20 md:py-24">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 className="text-[28px] leading-tight">Projects</h2>
         <Tabs value={tab} onValueChange={setTab}>
-          <TabsList>
+          <TabsList aria-label="Filter projects">
             {tabs.map((t) => (
               <TabsTrigger key={t.id} value={t.id}>
                 {t.label}
@@ -62,110 +154,43 @@ export function Projects() {
             ))}
           </TabsList>
         </Tabs>
-      </Reveal>
+      </div>
 
-      <ul key={tab} className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {visible.map((project, i) => {
-          const Icon = categoryIcons[project.category] || Database;
-          const views = archViews(project.architecture);
-          return (
-            <Reveal key={project.title} delay={Math.min(i * 0.06, 0.24)} className="h-full">
-              <Tilt className="h-full">
-              <Card
-                className={`shine-card group flex h-full flex-col gap-3 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(37,99,235,0.16)] ${
-                  views.length ? "cursor-pointer" : ""
-                }`}
-                onClick={(e) => {
-                  if (!views.length || e.target.closest("a")) return;
-                  openModal(project);
-                }}
-              >
-                <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-transform duration-300 group-hover:scale-110">
-                  <Icon className="size-6" />
-                </span>
-                <h3 className="text-[1.3rem]">{project.title}</h3>
-                <p className="line-clamp-4 text-[0.95rem] leading-relaxed text-muted-foreground">
-                  {project.description}
-                </p>
-                {project.outcome && (
-                  <p className="text-[0.9rem] font-bold text-gold">✓ {project.outcome}</p>
-                )}
-                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
-                  {views.length > 0 && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => openModal(project)}
-                    >
-                      Preview architecture
-                    </Button>
-                  )}
-                  <Button asChild variant="link" size="sm" className="px-0">
-                    <a href={project.source} target="_blank" rel="noreferrer">
-                      Code on GitHub
-                    </a>
-                  </Button>
-                  {project.channel && (
-                    <Button asChild variant="link" size="sm" className="px-0">
-                      <a href={project.channel.href} target="_blank" rel="noreferrer">
-                        {project.channel.label}
-                      </a>
-                    </Button>
-                  )}
-                  {project.demo && (
-                    <Button asChild variant="link" size="sm" className="px-0">
-                      <a href={project.demo} target="_blank" rel="noreferrer">
-                        {project.demoType === "video" ? "Watch the demo" : "Open live site"}
-                      </a>
-                    </Button>
+      <div className="mt-8 grid gap-8">
+        {featured && <Featured key={featured.title} project={featured} onArch={openModal} />}
+
+        {rest.length > 0 && (
+          <ul className="divide-y divide-border border-y border-border">
+            {rest.map((project) => (
+              <li key={project.title} id={anchorId(project)} className="grid gap-4 py-6 md:grid-cols-12 md:gap-8">
+                <div className="grid content-start gap-2 md:col-span-7">
+                  <h3 className="text-[18px] leading-snug">{project.title}</h3>
+                  <p className="line-clamp-3 text-[15px] leading-[1.6] text-muted-foreground">
+                    {project.description}
+                  </p>
+                  {project.outcome && (
+                    <p className="text-[14px]">{outcomeParts(project).join(", ")}</p>
                   )}
                 </div>
-              </Card>
-              </Tilt>
-            </Reveal>
-          );
-        })}
-      </ul>
+                <div className="grid content-start gap-4 md:col-span-5">
+                  <p className="text-[13px] text-faint">{project.skills.join(", ")}</p>
+                  <ProjectLinks project={project} onArch={openModal} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       {modal && (
-        <ModalWithViews
+        <ArchModal
           title={modal.title}
           views={modal.views}
           source={modal.source}
-          dark={modal.dark}
+          theme={modal.dark ? "dark" : "light"}
           onClose={() => setModal(null)}
         />
       )}
     </section>
-  );
-}
-
-function ModalWithViews({ title, views, source, dark, onClose }) {
-  const [view, setView] = useState(0);
-  const theme = dark ? "dark" : "light";
-  return (
-    <>
-      {views.length > 1 && (
-        <div className="fixed bottom-6 left-1/2 z-[101] flex -translate-x-1/2 gap-2">
-          {views.map((v, i) => (
-            <Badge
-              key={v.slug}
-              variant={i === view ? "default" : "secondary"}
-              className="cursor-pointer"
-              onClick={() => setView(i)}
-            >
-              {v.label}
-            </Badge>
-          ))}
-        </div>
-      )}
-      <ArchModal
-        open
-        onClose={onClose}
-        title={views.length > 1 ? `${title} — ${views[view].label}` : title}
-        src={`/architecture/${views[view].slug}.html?theme=${theme}`}
-        source={source}
-      />
-    </>
   );
 }

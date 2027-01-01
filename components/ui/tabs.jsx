@@ -17,7 +17,7 @@ function TabsList({ className, ...props }) {
   return (
     <div
       role="tablist"
-      className={cn("flex flex-wrap gap-2.5", className)}
+      className={cn("inline-flex flex-wrap gap-1 rounded-lg bg-secondary p-1", className)}
       {...props}
     />
   );
@@ -32,10 +32,10 @@ function TabsTrigger({ className, value, children, ...props }) {
       aria-selected={selected}
       onClick={() => ctx?.onValueChange(value)}
       className={cn(
-        "rounded-full px-5 py-2.5 text-[0.9rem] font-bold transition-all cursor-pointer",
+        "h-8 cursor-pointer rounded-md px-3 text-[14px] font-medium transition-colors",
         selected
-          ? "bg-foreground text-background shadow-[0_6px_18px_rgba(15,23,42,0.25)] scale-[1.03]"
-          : "bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground",
+          ? "bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.08)]"
+          : "text-muted-foreground hover:text-foreground",
         className
       )}
       {...props}

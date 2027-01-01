@@ -39,6 +39,6 @@ export function ThemeProvider({ children }) {
 
 /** Inline head script: sets the theme class before first paint (no flash). */
 export function ThemeInitScript() {
-  const code = `(function(){try{var m=localStorage.getItem("portfolio-theme-mode")||"system";var dark=m==="dark"||(m==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",dark);}catch(e){}})();`;
+  const code = `(function(){try{var m=localStorage.getItem("portfolio-theme-mode")||"system";var dark=m==="dark"||(m==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",dark);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion");}catch(e){}})();`;
   return <script dangerouslySetInnerHTML={{ __html: code }} />;
 }

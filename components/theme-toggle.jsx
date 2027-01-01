@@ -35,20 +35,19 @@ export function ThemeToggle({ className }) {
   return (
     <div ref={root} className={cn("relative", className)}>
       <Button
-        variant="outline"
+        variant="ghost"
         size="icon"
-        className="rounded-full"
         onClick={() => setOpen((o) => !o)}
         aria-label="Theme settings"
         aria-haspopup="menu"
         aria-expanded={open}
       >
-        <CurrentIcon />
+        <CurrentIcon strokeWidth={1.5} />
       </Button>
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-xl border border-border bg-popover p-1.5 shadow-xl"
+          className="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-xl border border-border bg-popover p-1 shadow-[0_8px_24px_rgb(0_0_0/0.12)]"
         >
           {options.map(({ id, label, Icon }) => (
             <button
@@ -60,13 +59,13 @@ export function ThemeToggle({ className }) {
                 setOpen(false);
               }}
               className={cn(
-                "flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-[0.9rem] font-medium transition-colors hover:bg-accent hover:text-accent-foreground",
+                "flex w-full cursor-pointer items-center gap-3 h-9 rounded-lg px-3 text-[14px] transition-colors hover:bg-secondary hover:text-foreground",
                 mode === id ? "text-foreground" : "text-muted-foreground"
               )}
             >
-              <Icon className="size-4" />
+              <Icon className="size-4" strokeWidth={1.5} />
               <span className="flex-1 text-left">{label}</span>
-              {mode === id && <Check className="size-4 text-primary" />}
+              {mode === id && <Check className="size-4" strokeWidth={1.5} />}
             </button>
           ))}
         </div>

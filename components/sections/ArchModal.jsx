@@ -1,73 +1,112 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ExternalLink, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-export function ArchModal({ open, onClose, title, src, source }) {
-  const frameRef = useRef(null);
+export function ArchModal({ title, views, source, theme, onClose }) {
+  const [view, setView] = useState(0);
+  const dialogRef = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  const close = () => closeRef.current();
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
+    const opener = document.activeElement;
+    dialogRef.current.querySelector('[aria-label="Close"]')?.focus();
     document.body.style.overflow = "hidden";
-    // Forward Escape from inside the iframe too.
-    const frame = frameRef.current;
-    const onLoad = () => {
-      try {
-        frame.contentWindow.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") onClose();
-        });
-      } catch {
-        /* cross-origin: ignore */
+
+    const onKey = (e) => {
+      if (e.key === "Escape") return close();
+      if (e.key !== "Tab") return;
+      // Keep Tab inside the dialog.
+      const items = dialogRef.current.querySelectorAll("button, a[href], iframe");
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
-    frame?.addEventListener("load", onLoad);
+    document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
-      frame?.removeEventListener("load", onLoad);
+      opener?.focus?.();
     };
-  }, [open, onClose]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  if (!open) return null;
+  // Forward Escape from inside the same-origin diagram page too.
+  const onFrameLoad = (e) => {
+    try {
+      e.currentTarget.contentWindow.addEventListener("keydown", (ev) => ev.key === "Escape" && close());
+    } catch {
+      /* cross-origin: ignore */
+    }
+  };
+
+  const current = views[view];
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${title} architecture`}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
+      onClick={close}
     >
       <div
-        className="flex max-h-[92vh] w-[min(1020px,100%)] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${title} architecture`}
+        className="flex max-h-[92vh] w-[min(1040px,100%)] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_64px_rgb(0_0_0/0.3)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 border-b border-border px-6 py-4">
-          <h3 className="text-lg">{title} — architecture</h3>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-5 py-3">
+          <div className="flex flex-wrap items-center gap-4">
+            <h3 className="text-[16px]">{title}</h3>
+            {views.length > 1 && (
+              <div className="flex gap-1" role="group" aria-label="Diagram">
+                {views.map((v, i) => (
+                  <button
+                    key={v.slug}
+                    type="button"
+                    aria-pressed={i === view}
+                    onClick={() => setView(i)}
+                    className={cn(
+                      "h-8 cursor-pointer rounded-md px-3 text-[13px] font-medium transition-colors",
+                      i === view ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {v.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <div className="flex items-center gap-2">
             {source && (
               <Button asChild variant="outline" size="sm">
                 <a href={source} target="_blank" rel="noreferrer">
-                  <ExternalLink /> GitHub
+                  Code <ArrowUpRight strokeWidth={1.5} />
                 </a>
               </Button>
             )}
-            <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
-              <X />
+            <Button variant="ghost" size="icon" onClick={close} aria-label="Close">
+              <X strokeWidth={1.5} />
             </Button>
           </div>
         </div>
-        <div className="min-h-0 flex-1 bg-white">
-          <iframe
-            ref={frameRef}
-            src={src}
-            title={`${title} architecture diagram`}
-            className="h-[70vh] w-full border-0"
-          />
-        </div>
+        <iframe
+          key={current.slug}
+          onLoad={onFrameLoad}
+          src={`/architecture/${current.slug}.html?theme=${theme}`}
+          title={`${title}: ${current.label} diagram`}
+          className="h-[72vh] w-full border-0 bg-background"
+        />
       </div>
     </div>
   );

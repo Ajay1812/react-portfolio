@@ -14,59 +14,69 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
+/** Tracks which in-page section sits under the nav so its link can be marked current. */
+function useActiveSection() {
+  const [active, setActive] = useState(null);
+  useEffect(() => {
+    const ids = navItems.filter((i) => !i.external).map((i) => i.href.slice(1));
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const inBand = new Set();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? inBand.add(e.target.id) : inBand.delete(e.target.id)));
+        // Skills is nested inside Experience, so the deepest (last in page order) wins.
+        setActive(ids.filter((id) => inBand.has(id)).pop() ?? null);
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const link = (item, mobile = false) => (
-    <a
-      href={item.href}
-      {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
-      {...(mobile ? { onClick: () => setOpen(false) } : {})}
-      className={cn(
-        mobile
-          ? "flex items-center gap-1.5 rounded-lg px-3 py-2.5 font-medium text-foreground hover:bg-accent"
-          : "inline-flex items-center gap-1 text-[0.95rem] font-medium text-muted-foreground transition-colors hover:text-foreground"
-      )}
-    >
-      {item.label}
-      {item.external && <ArrowUpRight className="size-3.5 opacity-60" />}
-    </a>
-  );
+  const link = (item, mobile = false) => {
+    const current = !item.external && active === item.href.slice(1);
+    return (
+      <a
+        href={item.href}
+        {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
+        {...(mobile ? { onClick: () => setOpen(false) } : {})}
+        aria-current={current ? "location" : undefined}
+        className={cn(
+          "inline-flex items-center gap-1 font-medium transition-colors",
+          mobile
+            ? "h-10 w-full rounded-lg px-3 text-[15px] hover:bg-secondary"
+            : "text-[14px] hover:text-foreground",
+          current ? "text-foreground" : "text-muted-foreground"
+        )}
+      >
+        {item.label}
+        {item.external && <ArrowUpRight className="size-3.5" strokeWidth={1.5} aria-label="opens in a new tab" />}
+      </a>
+    );
+  };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-all duration-300",
-        scrolled
-          ? "border-border bg-background/80 shadow-[0_4px_24px_rgba(15,23,42,0.06)] backdrop-blur-xl"
-          : "border-transparent bg-background/60 backdrop-blur-md"
-      )}
-    >
-      <nav className="mx-auto flex w-[min(1240px,calc(100%-2.5rem))] items-center justify-between gap-4 py-4">
-        <a href="#home" className="text-[1.05rem] font-extrabold tracking-tight">
-          Ajay Kumar{" "}
-          <span className="ml-1 text-[0.85rem] font-medium text-muted-foreground">
-            Data Engineer
-          </span>
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
+      <nav className="mx-auto flex h-16 w-[min(1200px,calc(100%-48px))] items-center justify-between gap-4">
+        <a href="#home" className="text-[15px] font-semibold">
+          Ajay Kumar
         </a>
 
-        <div className="hidden items-center gap-7 md:flex">
-          <ul className="flex items-center gap-7">
+        <div className="hidden items-center gap-6 md:flex">
+          <ul className="flex items-center gap-6">
             {navItems.map((item) => (
               <li key={item.label}>{link(item)}</li>
             ))}
           </ul>
-          <Button asChild>
+          <Button asChild size="sm">
             <a href="/Ajay Kumar - Data Engineer.pdf" target="_blank" rel="noreferrer">
-              Resume ↓
+              Resume
             </a>
           </Button>
           <ThemeToggle />
@@ -74,18 +84,34 @@ export function Navbar() {
 
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
-          <Button variant="ghost" size="icon" onClick={() => setOpen((o) => !o)} aria-label="Menu">
-            {open ? <X /> : <Menu />}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setOpen((o) => !o)}
+            aria-label="Menu"
+            aria-expanded={open}
+          >
+            {open ? <X strokeWidth={1.5} /> : <Menu strokeWidth={1.5} />}
           </Button>
         </div>
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-background/95 backdrop-blur-xl md:hidden">
-          <ul className="grid gap-1 px-6 py-4">
+        <div className="border-t border-border bg-background md:hidden">
+          <ul className="grid gap-1 px-4 py-3">
             {navItems.map((item) => (
               <li key={item.label}>{link(item, true)}</li>
             ))}
+            <li>
+              <a
+                href="/Ajay Kumar - Data Engineer.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 w-full items-center rounded-lg px-3 text-[15px] font-medium text-primary hover:bg-secondary"
+              >
+                Resume
+              </a>
+            </li>
           </ul>
         </div>
       )}
